@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teste Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section id="usuarioFormularioArea" class="card login-card">
+        <h1>Teste Chat</h1>
+        <form id="usuarioFormulario">
+          <label for="usuarioLogin">Digite o login</label>
+          <input
+            id="usuarioLogin"
+            type="text"
+            maxlength="32"
+            autocomplete="off"
+            required
+            placeholder="Seu nome no chat"
+          />
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+      </section>
+
+      <section id="mensagemArea" class="chat-layout hidden">
+        <input type="hidden" id="para" value="0" />
+        <aside class="card users-panel">
+          <h3>Usuários Online</h3>
+          <ul id="usuarios" class="users-list"></ul>
+        </aside>
+
+        <section class="card chat-panel">
+          <div id="chat" class="chat-messages"></div>
+          <form id="mensagemFormulario" class="message-form">
+            <label for="mensagem">Digite a mensagem</label>
+            <textarea
+              id="mensagem"
+              rows="3"
+              maxlength="1000"
+              placeholder="Escreva sua mensagem..."
+            ></textarea>
+            <button type="submit" class="btn-primary">Enviar Mensagem</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
