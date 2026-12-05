@@ -67,7 +67,11 @@ function createChatServer() {
         return;
       }
 
-      const payload = { msg, usuario: socket.usuarioLogin };
+      const payload = {
+        msg,
+        usuario: socket.usuarioLogin,
+        senderId: socket.id,
+      };
       const targetId = typeof data.para === "string" ? data.para : "0";
 
       if (targetId === "0" || targetId === "") {

@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Teste Chat</title>
+    <title>Online Chat</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="container">
       <section id="usuarioFormularioArea" class="card login-card">
-        <h1>Teste Chat</h1>
+        <h1>Online Chat</h1>
         <form id="usuarioFormulario">
-          <label for="usuarioLogin">Digite o login</label>
+          <label for="usuarioLogin">Enter your username</label>
           <input
             id="usuarioLogin"
             type="text"
             maxlength="32"
             autocomplete="off"
             required
-            placeholder="Seu nome no chat"
+            placeholder="Your chat name"
           />
           <button type="submit" class="btn-primary">Login</button>
         </form>
@@ -27,21 +27,21 @@
       <section id="mensagemArea" class="chat-layout hidden">
         <input type="hidden" id="para" value="0" />
         <aside class="card users-panel">
-          <h3>Usuários Online</h3>
+          <h3>Online Users</h3>
           <ul id="usuarios" class="users-list"></ul>
         </aside>
 
         <section class="card chat-panel">
           <div id="chat" class="chat-messages"></div>
           <form id="mensagemFormulario" class="message-form">
-            <label for="mensagem">Digite a mensagem</label>
+            <label for="mensagem">Type a message</label>
             <textarea
               id="mensagem"
               rows="3"
               maxlength="1000"
-              placeholder="Escreva sua mensagem..."
+              placeholder="Write your message..."
             ></textarea>
-            <button type="submit" class="btn-primary">Enviar Mensagem</button>
+            <button type="submit" class="btn-primary">Send Message</button>
           </form>
         </section>
       </section>
