@@ -52,7 +52,7 @@ describe("chat-mn server", () => {
     const homeRes = await fetch(baseUrl);
     assert.equal(homeRes.status, 200);
     const html = await homeRes.text();
-    assert.match(html, /Teste Chat/);
+    assert.match(html, /Online Chat/);
 
     const healthRes = await fetch(`${baseUrl}/health`);
     assert.equal(healthRes.status, 200);
@@ -75,7 +75,11 @@ describe("chat-mn server", () => {
     alice.emit("enviar mensagem", { msg: "Hello Bob!", para: "0" });
     const received = await msgPromise;
 
-    assert.deepEqual(received, { usuario: "Alice", msg: "Hello Bob!" });
+    assert.deepEqual(received, {
+      usuario: "Alice",
+      msg: "Hello Bob!",
+      senderId: alice.id,
+    });
   });
 
   it("delivers private messages only to sender and recipient", async () => {
@@ -97,7 +101,11 @@ describe("chat-mn server", () => {
     alice.emit("enviar mensagem", { msg: "Secret", para: bob.id });
     const received = await bobMsgPromise;
 
-    assert.deepEqual(received, { usuario: "Alice", msg: "Secret" });
+    assert.deepEqual(received, {
+      usuario: "Alice",
+      msg: "Secret",
+      senderId: alice.id,
+    });
     await new Promise((r) => setTimeout(r, 50));
     assert.equal(charlieReceived, false);
   });
