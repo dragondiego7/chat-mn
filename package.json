@@ -1,23 +1,32 @@
 {
-  "name": "chess-serv",
-  "version": "1.0.0",
-  "description": "Projeto para criar um servidor de xadrez",
-  "main": "index.js",
+  "name": "chat-mn",
+  "version": "2.0.0",
+  "description": "Real-time online chat application using Node.js, Express, and Socket.IO",
+  "main": "servidor.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node servidor.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint servidor.js public/app.js tests/*.test.js",
+    "format:check": "prettier --check ."
   },
   "keywords": [
-    "xadrez",
-    "server",
-    "servidor",
-    "chess"
+    "chat",
+    "nodejs",
+    "express",
+    "socket.io"
   ],
   "author": "Diego Carvalho Porto",
   "license": "ISC",
   "dependencies": {
-    "bootstrap": "^3.3.7",
-    "express": "^4.14.0",
-    "jquery": "^3.1.0",
-    "socket.io": "^1.4.8"
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2",
+    "socket.io-client": "^4.8.1"
   }
 }
